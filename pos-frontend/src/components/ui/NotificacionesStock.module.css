@@ -1,0 +1,148 @@
+/* ARCHIVO: src/components/ui/NotificacionesStock.module.css */
+
+.wrapper {
+  position: relative;
+  margin-right: 24px;
+}
+
+.triggerBtn {
+  background: var(--bg-base);
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.triggerBtn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--bg-surface);
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--danger);
+  color: white;
+  border-radius: 50%;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px var(--danger-glow);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* EL MENÚ DESPLEGABLE REPARADO */
+.dropdown {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 340px;
+  background-color: var(--bg-surface); /* FONDO SÓLIDO OBLIGATORIO */
+  box-shadow:
+    var(--shadow-lg),
+    0 10px 40px rgba(0, 0, 0, 0.15); /* Sombra pesada */
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  z-index: 9999; /* POR ENCIMA DE ABSOLUTAMENTE TODO */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 450px;
+}
+
+.headerDanger {
+  background-color: var(--danger);
+  padding: 14px 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerWarning {
+  background-color: var(--warning);
+  padding: 14px 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.list {
+  overflow-y: auto;
+  max-height: 200px;
+  background-color: var(--bg-surface);
+}
+
+.listItem {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color var(--transition-fast);
+}
+
+.listItem:hover {
+  background-color: var(--bg-base);
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.itemCode {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.itemDate {
+  font-size: 12px;
+  color: #b45309; /* Naranja oscuro */
+  font-weight: 800;
+}
+
+.pillDanger {
+  background-color: #fef2f2;
+  color: var(--danger);
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid #fecdd3;
+}
+
+.pillWarning {
+  background-color: #fffbeb;
+  color: #b45309;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid #fde68a;
+}

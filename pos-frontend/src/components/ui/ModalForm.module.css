@@ -1,0 +1,188 @@
+/* ARCHIVO: src/components/ui/ModalForm.module.css */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-modal-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalContainer {
+  background-color: var(--bg-surface);
+  width: 100%;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+
+  /* REPARACIÓN CRÍTICA: MODALES DESBORDADOS */
+  max-height: 90vh; /* Límite de altura respecto a la pantalla */
+  overflow: hidden; /* Mantiene la máscara de los bordes redondeados */
+  border: 1px solid var(--border-light);
+}
+
+.maxWidthXl {
+  max-width: 576px;
+}
+
+.maxWidth2xl {
+  max-width: 672px;
+}
+
+.modalHeader {
+  background-color: var(--bg-sidebar);
+  padding: 20px 28px;
+  color: var(--text-inverse);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0; /* Asegura que la cabecera nunca se encoja */
+}
+
+.modalTitle {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.btnClose {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.btnClose:hover {
+  color: var(--danger);
+  background-color: var(--danger-glow);
+}
+
+/* REPARACIÓN CRÍTICA: CUERPO CON SCROLL INDEPENDIENTE */
+.modalBody {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto; /* El scroll funciona solo aquí adentro */
+  background-color: var(--bg-surface);
+}
+
+/* Grillas Modernas */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .grid3,
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sección RFID del Cliente */
+.rfidBox {
+  background-color: var(--primary-glow);
+  border: 1px dashed var(--primary);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin-top: 8px;
+}
+
+.rfidHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.rfidText {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.rfidInput {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--primary);
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 16px;
+  outline: none;
+  color: var(--primary);
+  background: var(--bg-surface);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Botones de acción fijos al final */
+.footerActions {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  background-color: var(--bg-surface);
+  position: sticky;
+  bottom: 0;
+}
+
+.btnCancel {
+  padding: 12px 24px;
+  background-color: #f1f5f9;
+  color: var(--text-primary);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btnCancel:hover {
+  background-color: #e2e8f0;
+}
+
+.btnSubmit {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: white;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  transition: all var(--transition-fast);
+}
+
+.btnSubmit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+}

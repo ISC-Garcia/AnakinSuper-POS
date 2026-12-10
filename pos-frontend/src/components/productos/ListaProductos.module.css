@@ -1,0 +1,328 @@
+/* ARCHIVO: src/components/productos/ListaProductos.module.css */
+
+.inventoryLayout {
+  height: calc(100vh - 72px);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-base);
+}
+
+.invHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+
+.invHeader h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.invHeader p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.btnAdd {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btnAdd:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px var(--primary-glow);
+}
+
+/* Glassmorphism Container */
+.tableWrapper {
+  flex: 1;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.searchContainer {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+  background-color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Buscador Moderno */
+.searchForm {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 450px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  padding: 0 16px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchForm:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.searchFormInput {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 12px 8px !important;
+  width: 100%;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 450px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.tableContainer {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  background: var(--bg-surface);
+}
+
+/* --- REPARACIÓN CRÍTICA DE LA TABLA (100% DE ANCHO SIN CORTES) --- */
+.modernTable {
+  width: 100%;
+  min-width: max-content; /* Obliga a la tabla a no encogerse y evita cortes al hacer scroll horizontal */
+  border-collapse: collapse; /* Elimina los huecos entre celdas */
+  text-align: left;
+}
+
+.modernTable th {
+  background-color: #f8fafc;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 18px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 2px solid var(--border-light); /* Borde más fuerte en la cabecera */
+  white-space: nowrap;
+}
+
+.modernTable td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+  font-size: 14px;
+  vertical-align: middle;
+  background-color: transparent; /* Hereda el color de la fila */
+}
+
+/* Eliminamos el borde de la última fila para que no choque con el contenedor */
+.modernTable tr:last-child td {
+  border-bottom: none;
+}
+
+.modernTable tr {
+  background-color: var(--bg-surface);
+  transition: background-color var(--transition-fast);
+}
+
+.modernTable tr:hover {
+  background-color: #f1f5f9; /* El hover se aplica a la fila completa (tr) y no a los (td) individuales para evitar cortes */
+}
+
+/* --- BOTONES DE ACCIÓN --- */
+.actionButton,
+.actionButtonDanger,
+.actionButtonSecondary {
+  background: transparent;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.actionButton {
+  color: var(--primary);
+}
+.actionButton:hover {
+  background: #e0e7ff;
+}
+
+.actionButtonDanger {
+  color: var(--danger);
+}
+.actionButtonDanger:hover {
+  background: #ffe4e6;
+}
+
+.actionButtonSecondary {
+  color: var(--text-secondary);
+}
+.actionButtonSecondary:hover {
+  background: #f1f5f9;
+  color: var(--text-primary);
+}
+
+/* MISC */
+.badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--text-primary);
+  display: inline-block;
+  border: 1px solid var(--border-light);
+}
+
+.textDark {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.textLight {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.success {
+  color: var(--success);
+  font-weight: 800;
+}
+
+.danger {
+  color: var(--danger);
+  font-weight: 800;
+}
+
+.filterContainer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.searchFlex {
+  flex: 1;
+  min-width: 250px;
+}
+
+.dateFilterGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-surface);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.dateLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.dateInput {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 4px;
+  font-weight: 600;
+  color: var(--text-primary);
+  width: auto;
+}
+
+.btnClearFilters {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.btnClearFilters:hover {
+  color: var(--danger);
+  background-color: #ffe4e6;
+}
+
+.btnExport {
+  background-color: var(--bg-surface);
+  color: var(--success);
+  border: 1px solid var(--success);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.btnExport:hover {
+  background-color: var(--success);
+  color: white;
+  box-shadow: 0 4px 12px var(--success-glow);
+}
+
+.emptyTableMsg {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 15px;
+}
